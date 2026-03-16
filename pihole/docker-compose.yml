@@ -1,0 +1,37 @@
+services:
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx-pm
+    ports:
+      - '80:80'
+      - '443:443'
+      - '81:81'  # Admin interface
+    volumes:
+      - ./npm-data:/data
+      - ./npm-letsencrypt:/etc/letsencrypt
+    networks:
+      - homelab
+    restart: unless-stopped
+  pihole:
+    image: pihole/pihole:latest
+    network_mode: "host"
+    # ports:
+    #   - "53:53/tcp"
+    #   - "53:53/udp"
+      #- "9090:80/tcp"
+      #- "443:443/tcp"
+    environment:
+      - TZ=America/Sao_Paulo
+      - DNSMASQ_USER=pihole
+      - FTLCONF_misc_etc_dnsmasq_d=true
+      - WEBPASSWORD=admin
+      - FTLCONF_webserver_port=9090
+      - FTLCONF_webserver_https_port=0
+    volumes:
+      - ./etc-pihole/:/etc/pihole/
+      - ./etc-dnsmasq.d/:/etc/dnsmasq.d/
+    restart: unless-stopped
+
+networks:
+  homelab:
+    external: true

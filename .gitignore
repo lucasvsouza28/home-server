@@ -1,0 +1,3 @@
+pihole/etc-pihole/*
+pihole/npm-data/*
+pihole/npm-letsencrypt/*
